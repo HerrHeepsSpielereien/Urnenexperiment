@@ -1,98 +1,98 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <title>Urnenexperiment</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            text-align: center;
-            padding: 30px;
-        }
+<meta charset="UTF-8">
+<title>Urnenexperiment – Kugeln ziehen</title>
 
-        h1 {
-            margin-bottom: 10px;
-        }
+<style>
+    body {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        background: #eaf6ff;
+        text-align: center;
+        padding: 20px;
+    }
 
-        .container {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            margin-top: 30px;
-        }
+    h1 {
+        color: #333;
+    }
 
-        /* Urne */
-        .urne {
-            width: 200px;
-            height: 250px;
-            border: 4px solid #444;
-            border-radius: 0 0 100px 100px;
-            background: white;
-            padding: 10px;
-            box-sizing: border-box;
-        }
+    .steuerung {
+        margin: 20px 0;
+    }
 
-        .urne h3 {
-            margin-top: -35px;
-            background: #f2f2f2;
-            display: inline-block;
-            padding: 0 10px;
-        }
+    button {
+        padding: 12px 20px;
+        font-size: 18px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background-color: #ffd966;
+    }
 
-        .kugeln {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-top: 20px;
-        }
+    button:hover {
+        background-color: #ffcc33;
+    }
 
-        /* Kugeln */
-        .kugel {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-        }
+    label {
+        font-size: 18px;
+    }
 
-        .rot { background: red; }
-        .blau { background: blue; }
-        .gruen { background: green; }
+    .container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 30px;
+    }
 
-        /* Gezogene Kugeln */
-        .gezogen {
-            width: 200px;
-            min-height: 250px;
-            border: 2px dashed #666;
-            padding: 10px;
-            box-sizing: border-box;
-            background: #fafafa;
-        }
+    .urne, .gezogen {
+        width: 220px;
+        min-height: 280px;
+        background: white;
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
 
-        .gezogen h3 {
-            margin-top: 0;
-        }
+    .urne {
+        border: 4px solid #555;
+        border-radius: 0 0 120px 120px;
+    }
 
-        button {
-            padding: 10px 18px;
-            font-size: 16px;
-            margin: 10px;
-            cursor: pointer;
-        }
+    h3 {
+        margin-top: 5px;
+    }
 
-        .steuerung {
-            margin-top: 20px;
-        }
+    .kugeln {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
 
-        label {
-            font-size: 16px;
-            cursor: pointer;
-        }
-    </style>
+    .kugel {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        color: white;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .rot { background: red; }
+    .blau { background: blue; }
+    .gruen { background: green; }
+</style>
 </head>
+
 <body>
 
-<h1>Urnenexperiment</h1>
+<h1>🎯 Kugeln aus der Urne ziehen</h1>
+<p>Ziehe eine Kugel und schau, welche Farbe und Nummer sie hat!</p>
 
 <div class="steuerung">
     <label>
@@ -100,51 +100,56 @@
         Ziehen <strong>mit Zurücklegen</strong>
     </label>
     <br><br>
-    <button onclick="zieheKugel()">Kugel ziehen</button>
-    <button onclick="neustart()">Neustart</button>
+    <button onclick="zieheKugel()">🎲 Kugel ziehen</button>
+    <button onclick="neustart()">🔄 Neustart</button>
 </div>
 
 <div class="container">
     <div class="urne">
-        <h3>Urne</h3>
+        <h3>🫙 Urne</h3>
         <div id="urneKugeln" class="kugeln"></div>
     </div>
 
     <div class="gezogen">
-        <h3>Gezogene Kugeln</h3>
+        <h3>📦 Gezogene Kugeln</h3>
         <div id="gezogeneKugeln" class="kugeln"></div>
     </div>
 </div>
 
 <script>
-    let urne = [];
     const startUrne = [
-        "rot", "rot", "rot", "rot",
-        "blau", "blau", "blau",
-        "gruen"
+        {farbe: "rot", nummer: 1},
+        {farbe: "rot", nummer: 2},
+        {farbe: "rot", nummer: 3},
+        {farbe: "rot", nummer: 4},
+        {farbe: "blau", nummer: 5},
+        {farbe: "blau", nummer: 6},
+        {farbe: "blau", nummer: 7},
+        {farbe: "gruen", nummer: 8}
     ];
 
+    let urne = [];
+
     function neustart() {
-        urne = [...startUrne];
+        urne = JSON.parse(JSON.stringify(startUrne));
         document.getElementById("gezogeneKugeln").innerHTML = "";
         renderUrne();
     }
 
     function zieheKugel() {
         if (urne.length === 0) {
-            alert("Keine Kugeln mehr in der Urne!");
+            alert("Alle Kugeln sind gezogen!");
             return;
         }
 
         const index = Math.floor(Math.random() * urne.length);
-        const farbe = urne[index];
+        const kugel = urne[index];
 
-        // Kugel anzeigen (gezogen)
         const kugelDiv = document.createElement("div");
-        kugelDiv.className = "kugel " + farbe;
+        kugelDiv.className = "kugel " + kugel.farbe;
+        kugelDiv.textContent = kugel.nummer;
         document.getElementById("gezogeneKugeln").appendChild(kugelDiv);
 
-        // Ohne Zurücklegen → entfernen
         if (!document.getElementById("zuruecklegen").checked) {
             urne.splice(index, 1);
         }
@@ -156,16 +161,17 @@
         const urneDiv = document.getElementById("urneKugeln");
         urneDiv.innerHTML = "";
 
-        urne.forEach(farbe => {
-            const kugel = document.createElement("div");
-            kugel.className = "kugel " + farbe;
-            urneDiv.appendChild(kugel);
+        urne.forEach(kugel => {
+            const kugelDiv = document.createElement("div");
+            kugelDiv.className = "kugel " + kugel.farbe;
+            kugelDiv.textContent = kugel.nummer;
+            urneDiv.appendChild(kugelDiv);
         });
     }
 
-    // Initial
     neustart();
 </script>
 
 </body>
 </html>
+
